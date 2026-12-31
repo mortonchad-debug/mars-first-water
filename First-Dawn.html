@@ -361,7 +361,7 @@ function renderUI(){
  $('alloy').innerHTML=`${state.alloy} <small>alloy</small>`;
  $('energy-bar').style.width=`${100*state.energy/state.capacity}%`;$('water-bar').style.width=`${100*state.water/state.tankCapacity}%`;$('delivery-bar').style.width=`${Math.min(100,100*state.delivered/state.contract)}%`;
  $('mission-goal').textContent=state.contract===60?'Your job: supply two pioneers. Deliver 60 L for three starter days.':'Expansion: grow Vesper’s water reserve to 180 L total.';
- $('guide-step').textContent=state.delivered>=state.contract?'MISSION COMPLETE':`YOUR NEXT ACTION · STEP ${guide.stage} OF 4`;
+ $('guide-step').textContent=state.delivered>=state.contract?'MISSION COMPLETE':'YOUR NEXT ACTION';
  $('objective').textContent=guide.title;$('objective-detail').textContent=guide.detail;
  $('guide-action').textContent=guide.label;$('guide-work').textContent=guide.work;$('guide-work').hidden=state.t===0&&!state.queue.length;
  guide.steps.forEach((step,i)=>{const li=$('guide-plan').children[i];li.className=step.status;li.querySelector('span').textContent=step.status==='done'?'✓':String(i+1);li.setAttribute('aria-label',`${step.name}: ${step.status==='done'?'complete':step.status==='active'?'current step':'upcoming'}`);if(step.status==='active')li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
