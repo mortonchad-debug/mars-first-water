@@ -248,7 +248,7 @@ function loadDawn(input){
 function objective(s){
  if(s.delivered>=s.contract)return {title:s.contract===60?'Water reserve secured':'Water route established',detail:`${s.delivered} L received at Vesper. Water-supply clearance only; no life-support certification is claimed.`,next:s.contract===60?'Take the 180 L contract or earn the optional dawn reserve.':'Try a different power plan and compare your results.'};
  if(s.carrier.cargo)return {title:'Water on the move',detail:`${s.carrier.cargo} L aboard. Only arrival counts toward ${s.contract} L.`,next:s.blocked.carrier?'Carrier needs power. Pause production to charge.':'Watch the carrier reach Vesper. Repeat deliveries can keep the route running.'};
- if(s.water>=20)return {title:'Ship the first starter day',detail:`20 L = one starter day for two pioneers. ${s.water} L in the tank.`,next:'Dispatch the carrier. Vesper returns 20 alloy on each of the first three deliveries.'};
+ if(s.water>=20)return {title:s.receipts.length?'Ship the next 20 L':'Ship the first starter day',detail:`20 L = one starter day for two pioneers. ${s.water} L in the tank.`,next:s.receipts.length<3?'Dispatch the carrier. Vesper returns 20 alloy on each of the first three deliveries.':'Dispatch the next load to grow Vesper’s water reserve. The first three alloy trades are complete.'};
  if(s.milestones.firstWater)return {title:'Fill a 20 L load',detail:`${s.water} L ready; each water-plant cycle adds 4 L.`,next:'Try Boost for speed or add storage before sunset.'};
  if(s.melter)return {title:'Turn ice into water',detail:'Kestrel hauls ice to the plant; the plant fills the tank.',next:'Keep power available. Boost is quicker but costs more energy per liter.'};
  if(s.buildings.some(b=>b.kind==='drill'))return {title:'Build the water plant',detail:'Ice is useful only after hauling and melting.',next:'Select Water plant, then tap its marked pad.'};
@@ -448,6 +448,6 @@ class OutpostScene extends Phaser.Scene {
   if(moving&&!this.reduced&&pace){g.fillStyle(0xe4b28b,.3);for(let i=0;i<3;i++)g.fillCircle(bp.x-25-i*4,bp.y+2+Math.sin((state.t+a)*4+i)*3,3+i);}
  }
 }
-try {new Phaser.Game({type:Phaser.AUTO,parent:'game',backgroundColor:'#b2774c',scale:{mode:Phaser.Scale.RESIZE,width:$('game').clientWidth,height:$('game').clientHeight},render:{antialias:true,pixelArt:false},audio:{noAudio:true},scene:OutpostScene});}catch(e){toast('The graphics could not start in this browser. Try a current browser with Canvas enabled.');}
+try {new Phaser.Game({type:Phaser.AUTO,parent:'game',backgroundColor:'#10262e',scale:{mode:Phaser.Scale.RESIZE,width:$('game').clientWidth,height:$('game').clientHeight},render:{antialias:true,pixelArt:false},audio:{noAudio:true},scene:OutpostScene});}catch(e){toast('The graphics could not start in this browser. Try a current browser with Canvas enabled.');}
 renderUI();if(autosaveError)toast('Automatic saving is unavailable. Use the menu to copy your save.');
 </script></body></html>
