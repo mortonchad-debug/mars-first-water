@@ -312,8 +312,9 @@ function dawnGuide(s, pace=1) {
  if(!planned('melter'))return build('melter','Now build the water plant','Ice cannot supply the pioneers yet. The plant melts 4 kg into 4 L each cycle.');
  if(!built('solar').length||!built('drill').length||!s.melter)return wait('Your outpost is under construction','Orders are paid and queued. Watch Kestrel finish the machines; then hauling and melting start automatically.',j?.target);
  if(s.priority==='charge'){
-  if(s.energy<1000)return wait('Let the shared battery recharge',sun(s)?'Solar is charging. At 1 kWh, resume production to turn ice into water.':'Drilling and melting are paused. Wait for sunrise, then recharge before resuming.');
-  return cmd('Resume making water','Your battery has at least 1 kWh. Resume drilling and melting; the carrier keeps its own priority.','Resume water production',{type:'priority',value:'balanced'});
+  const target=s.reserve+1000,budget=`${target/1000} kWh${s.reserve?` (${s.reserve/1000} kWh reserved, plus 1 kWh for production)`:''}`;
+  if(s.energy<target)return wait('Let the shared battery recharge',sun(s)?`Solar is charging. Reach ${budget}, then resume making water.`:`Drilling and melting are paused. Wait for sunrise, then charge to ${budget} before resuming.`);
+  return cmd('Resume making water',`Your battery has at least ${budget}. Resume drilling and melting; the carrier keeps its own priority.`,'Resume water production',{type:'priority',value:'balanced'});
  }
  const available=s.delivered+s.water+s.carrier.cargo+s.ice+(s.melter?.input||0)+s.builder.cargo+built('drill').reduce((n,b)=>n+b.stock+b.input+s.deposits[b.id],0);
  if(available<s.contract&&!PADS.some(p=>p.kind==='drill'&&s.deposits[p.id]>0&&ordered(p.id))){
