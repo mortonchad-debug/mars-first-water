@@ -11,6 +11,12 @@
 @media(max-width:700px) and (max-height:650px){.scene-wrap{height:220px;min-height:220px}.build-toolbar{top:278px}}
 
 #undo-build{width:100%;margin-top:9px;font-size:12px;background:transparent;color:var(--orange)}
+
+/* Keep the map and build cards inside a desktop game screen. */
+@media(min-width:701px){main{height:calc(100dvh - 158px);min-height:0}.world{min-height:0}.mission,.build-toolbar{flex-shrink:0}.scene-wrap{min-height:180px}aside{min-height:0;overflow-y:auto}}
+/* Keep supply results visible while phone controls scroll. */
+@media(max-width:700px){.resources{position:sticky;top:58px;z-index:190;min-height:66px}.scene-wrap{top:124px}.build-toolbar{top:394px}}
+@media(max-width:700px) and (max-height:650px){.build-toolbar{top:344px}}
 </style></head><body>
 <header><div class="brand"><span class="brand-mark">M</span><div><b>MARS</b><span>FIRST DAWN</span></div></div><div class="time"><b id="time">Sol 1 · 06:00</b><span id="sun">Sunset in 12h</span></div><nav aria-label="Simulation speed"><button id="pause" title="Space: pause or run" aria-label="Run simulation">▶</button><button id="normal" class="on" aria-label="Normal speed">1×</button><button id="fast" aria-label="Triple speed">3×</button><button id="menu" aria-label="Save, load and mission rules">☰</button></nav></header>
 <section class="resources" aria-label="Outpost supplies"><div><i class="power">ϟ</i><span>ENERGY<strong id="energy">2.4 <small>/ 9 kWh</small></strong></span><div class="meter"><i id="energy-bar"></i></div></div><div><i class="water">◒</i><span>WATER TANK<strong id="water">0 <small>/ 80 L</small></strong></span><div class="meter"><i id="water-bar"></i></div></div><div><i class="sent">↗</i><span>VESPER RESERVE<strong id="delivered">0 <small>/ 60 L</small></strong></span><div class="meter"><i id="delivery-bar"></i></div></div><div><i class="alloy">⬡</i><span>BUILDING STOCK<strong id="alloy">135 <small>alloy</small></strong></span></div></section>
@@ -337,8 +343,8 @@ function renderUI(){
  $('grid-state').textContent=!pace?'Paused · plan your next move':state.blocked.carrier?'Carrier stopped · water stays aboard':state.builder.job?jobLabel():state.melter?.input?'Water plant cycling · tank is filling':o.next;
  $('next-contract').hidden=state.delivered<60||state.contract>60;
  $('night-status').textContent=state.milestones.overnight?'Dawn reserve earned ✓':state.t<150?'Extra battery capacity can save surplus daylight.':state.t<300?`${state.nightPowered}/${state.nightTotal} night ticks powered · ${powerText(state.energy)} kWh now`:`First dawn: ${state.nightPowered}/150 ticks powered · ${state.milestones.overnight?'reserve earned':'reserve target not earned'}`;
- if(state.events.length!==lastLog||state.events.at(-1)?.t!==renderUI.lastEvent){
-  $('event-log').innerHTML=state.events.slice().reverse().map(e=>`<li class="${e.type}"><time>${elapsed(e.t)} simulation time</time>${esc(e.text)}</li>`).join('');$('log-count').textContent=state.events.length;lastLog=state.events.length;renderUI.lastEvent=state.events.at(-1)?.t;
+ if(state.events.length!==lastLog||state.events.at(-1)!==renderUI.lastEvent){
+  $('event-log').innerHTML=state.events.slice().reverse().map(e=>`<li class="${e.type}"><time>${elapsed(e.t)} simulation time</time>${esc(e.text)}</li>`).join('');$('log-count').textContent=state.events.length;lastLog=state.events.length;renderUI.lastEvent=state.events.at(-1);
  }
  if(state.completedAt!==null&&!renderUI.recorded){renderUI.recorded=true;persist();}
  if(state.t>=3600){pace=0;$('grid-state').textContent='Prototype time window finished · save or try another plan';}
